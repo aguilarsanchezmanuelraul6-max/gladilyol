@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gladiyol — Vestidos que florecen contigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#5C1A34;
+    --wine-dark:#33101F;
+    --rose:#E9C2C0;
+    --gold:#C6A15B;
+    --cream:#FBF4EC;
+    --ink:#241419;
+    --line: rgba(36,20,25,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--wine);
+    font-weight:500;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:rgba(251,244,236,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+    transition: padding .3s ease;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.65rem;
+    letter-spacing:0.06em;
+    color:var(--wine-dark);
+  }
+  .logo svg{width:26px; height:26px;}
+  nav.links{display:flex; gap:38px; align-items:center;}
+  nav.links a{
+    font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--wine); transition:width .3s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .btn{
+    display:inline-block;
+    font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding:13px 26px;
+    border:1px solid var(--wine);
+    color:var(--wine);
+    transition: all .35s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--wine); color:var(--cream);}
+  .btn.filled{background:var(--wine); color:var(--cream);}
+  .btn.filled:hover{background:var(--wine-dark); border-color:var(--wine-dark);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:1px; background:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding:140px 6vw 80px;
+    background: radial-gradient(ellipse at 78% 20%, rgba(198,161,91,0.18), transparent 55%),
+                linear-gradient(180deg, var(--cream) 0%, #F6EBE0 100%);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:60px; align-items:center;
+    width:100%; max-width:1280px; margin:0 auto; position:relative; z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 6vw, 5.2rem);
+    line-height:0.98;
+    color:var(--wine-dark);
+    margin:18px 0 26px;
+  }
+  .hero h1 em{font-style:italic; color:var(--wine);}
+  .hero p.lede{
+    max-width:440px; font-size:1.05rem; color:#4A3038; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-flower{
+    position:relative; display:flex; justify-content:center; align-items:center;
+  }
+  .hero-flower svg{width:100%; max-width:380px; animation: sway 8s ease-in-out infinite;}
+  @keyframes sway{
+    0%,100%{transform:rotate(-1.2deg) translateY(0);}
+    50%{transform:rotate(1.2deg) translateY(-8px);}
+  }
+  .scroll-cue{
+    position:absolute; bottom:34px; left:6vw; display:flex; align-items:center; gap:12px;
+    font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--wine);
+  }
+  .scroll-cue .stem{width:1px; height:38px; background:var(--wine); position:relative; overflow:hidden;}
+  .scroll-cue .stem::after{
+    content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--gold);
+    animation: drip 2.2s ease-in-out infinite;
+  }
+  @keyframes drip{ to{top:100%;} }
+
+  /* ---------- Section shell ---------- */
+  section{padding:120px 6vw;}
+  .section-head{max-width:640px; margin:0 auto 64px; text-align:center;}
+  .section-head .eyebrow{display:block; margin-bottom:14px;}
+  .section-head h2{font-size:clamp(2.2rem,4vw,3rem); color:var(--wine-dark);}
+  .section-head p{margin-top:16px; color:#54383F; font-size:1rem;}
+
+  /* ---------- Nosotros ---------- */
+  .about{
+    background:var(--wine-dark); color:var(--cream);
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;
+  }
+  .about-media{position:relative;}
+  .about-media svg{width:100%;}
+  .about h2{color:var(--cream); font-size:clamp(2rem,3.6vw,2.8rem); margin-bottom:22px;}
+  .about .eyebrow{color:var(--rose);}
+  .about p{color:rgba(251,244,236,0.78); max-width:480px; margin-bottom:16px;}
+  .about-stats{display:flex; gap:44px; margin-top:36px; flex-wrap:wrap;}
+  .about-stats div{border-left:1px solid rgba(251,244,236,0.28); padding-left:16px;}
+  .about-stats .num{font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--gold);}
+  .about-stats .lbl{font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(251,244,236,0.6);}
+
+  /* ---------- Colección ---------- */
+  .collection-grid{
+    max-width:1280px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line);
+  }
+  .col-card{
+    background:var(--cream); padding:46px 30px; text-align:center;
+    transition: background .4s ease, transform .4s ease;
+    position:relative;
+  }
+  .col-card:hover{background:#F3E4D8;}
+  .col-card .img-slot{width:64px; height:88px; margin:0 auto 26px;}
+  .col-card .img-slot svg{width:100%; height:100%; stroke:var(--wine); transition: stroke .3s ease;}
+
+  /* ---------- Edición en vivo ---------- */
+  .img-slot{position:relative;}
+  .img-slot img{width:100%; height:100%; object-fit:cover; display:block; border-radius:4px;}
+  .img-slot .edit-overlay{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(36,20,25,0.55); opacity:0; transition:opacity .25s ease; cursor:pointer; border-radius:4px;
+  }
+  .img-slot:hover .edit-overlay{opacity:1;}
+  .edit-overlay span{
+    color:#FBF4EC; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    border:1px solid #FBF4EC; padding:7px 12px; pointer-events:none; text-align:center;
+  }
+  [contenteditable]:hover{outline:1px dashed var(--gold); outline-offset:3px; cursor:text;}
+  [contenteditable]:focus{outline:1px solid var(--wine); outline-offset:3px;}
+  .edit-toolbar{
+    position:fixed; bottom:20px; right:20px; z-index:200;
+    background:var(--wine-dark); color:var(--cream); padding:16px 20px; border-radius:8px;
+    max-width:230px; font-size:0.78rem; box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+  .edit-toolbar p{margin-bottom:12px; line-height:1.5; color:rgba(251,244,236,0.85); font-weight:300;}
+  .edit-toolbar button{
+    width:100%; background:var(--gold); color:var(--wine-dark); border:none; padding:10px;
+    font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; cursor:pointer;
+    border-radius:4px; font-weight:500;
+  }
+  .edit-toolbar button:hover{background:var(--cream);}
+  @media(max-width:560px){ .edit-toolbar{left:16px; right:16px; max-width:none;} }
+
+  /* ---------- Catálogo ---------- */
+  .catalog-grid{
+    max-width:1280px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:22px;
+  }
+  .cat-card{
+    background:#fff; border:1px solid var(--line); cursor:pointer; overflow:hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .cat-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px rgba(51,16,31,0.14);}
+  .cat-card img{width:100%; display:block; aspect-ratio:3/4; object-fit:cover; object-position:top;}
+  .cat-cap{padding:14px 16px;}
+  .cat-cap h3{font-size:1.15rem; color:var(--wine-dark); margin-bottom:2px;}
+  .cat-cap span{font-size:0.82rem; color:var(--gold); letter-spacing:0.03em;}
+
+  .lightbox{
+    position:fixed; inset:0; z-index:300; background:rgba(36,20,25,0.92);
+    display:none; align-items:center; justify-content:center; flex-direction:column; padding:40px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(90vw,520px); max-height:78vh; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+  .lightbox-caption{color:var(--cream); margin-top:18px; font-family:'Cormorant Garamond',serif; font-size:1.4rem; text-align:center;}
+  .lightbox-close{
+    position:absolute; top:24px; right:32px; background:none; border:none; color:var(--cream);
+    font-size:2.2rem; line-height:1; cursor:pointer;
+  }
+  @media(max-width:980px){ .catalog-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:560px){ .catalog-grid{grid-template-columns:repeat(2,1fr); gap:14px;} }
+  .col-card h3{font-size:1.5rem; color:var(--wine-dark); margin-bottom:10px;}
+  .col-card p{font-size:0.88rem; color:#6B4A52;}
+
+  /* ---------- Por qué elegirnos ---------- */
+  .why{background:#F3E4D8;}
+  .why-grid{
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:40px;
+  }
+  .why-item{text-align:center;}
+  .why-item .mark{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:2.6rem; color:var(--gold);
+    margin-bottom:14px;
+  }
+  .why-item h3{font-size:1.15rem; color:var(--wine-dark); margin-bottom:8px; font-weight:500;}
+  .why-item p{font-size:0.88rem; color:#6B4A52;}
+
+  /* ---------- TikTok / social ---------- */
+  .social{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+    max-width:1180px; margin:0 auto;
+  }
+  .social h2{color:var(--wine-dark); font-size:clamp(2rem,3.6vw,2.8rem); margin-bottom:18px;}
+  .social p{color:#54383F; max-width:440px; margin-bottom:28px;}
+  .social-card{
+    background:var(--wine-dark); color:var(--cream); padding:44px 38px;
+    position:relative; overflow:hidden;
+  }
+  .social-card::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 85% 10%, rgba(198,161,91,0.28), transparent 60%);
+  }
+  .social-card .handle{font-family:'Cormorant Garamond',serif; font-size:2rem; position:relative;}
+  .social-card .tag{color:var(--rose); font-size:0.8rem; letter-spacing:0.1em; margin:10px 0 22px; position:relative;}
+  .social-card p{color:rgba(251,244,236,0.75); font-size:0.92rem; margin-bottom:26px; position:relative;}
+
+  /* ---------- Contacto ---------- */
+  .contact{
+    background: linear-gradient(180deg, #F6EBE0 0%, var(--cream) 100%);
+  }
+  .contact-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:70px;
+  }
+  .contact-info h2{font-size:clamp(2rem,3.6vw,2.8rem); color:var(--wine-dark); margin-bottom:20px;}
+  .contact-info p{color:#54383F; max-width:420px; margin-bottom:30px;}
+  .info-row{display:flex; gap:16px; padding:18px 0; border-top:1px solid var(--line);}
+  .info-row:last-of-type{border-bottom:1px solid var(--line);}
+  .info-row svg{width:20px; height:20px; flex-shrink:0; margin-top:2px; stroke:var(--wine);}
+  .info-row .lbl{font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--wine); margin-bottom:4px;}
+  .info-row .val{font-size:0.98rem; color:var(--ink);}
+  .contact-cta{
+    background:var(--wine); color:var(--cream); padding:52px 44px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .contact-cta h3{font-size:1.9rem; margin-bottom:14px;}
+  .contact-cta p{color:rgba(251,244,236,0.82); margin-bottom:28px; font-size:0.95rem;}
+  .contact-cta .btn{border-color:var(--cream); color:var(--cream);}
+  .contact-cta .btn:hover{background:var(--cream); color:var(--wine);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--wine-dark); color:rgba(251,244,236,0.7);
+    padding:50px 6vw 30px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  footer .logo{color:var(--cream);}
+  footer .foot-links{display:flex; gap:26px;}
+  footer .foot-links a{font-size:0.8rem; letter-spacing:0.06em;}
+  footer .foot-links a:hover{color:var(--gold);}
+  .fine{width:100%; text-align:center; font-size:0.72rem; margin-top:28px; color:rgba(251,244,236,0.4); border-top:1px solid rgba(251,244,236,0.12); padding-top:22px;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    nav.links{display:none;}
+    .menu-toggle{display:flex;}
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero-ctas{justify-content:center;}
+    .hero p.lede{margin-left:auto; margin-right:auto;}
+    .about{grid-template-columns:1fr;}
+    .about-media{order:-1; max-width:260px; margin:0 auto;}
+    .collection-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr); row-gap:44px;}
+    .social{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .scroll-cue{display:none;}
+  }
+  @media(max-width:560px){
+    header{padding:18px 5vw;}
+    section{padding:80px 5vw;}
+    .collection-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="open-incognito-widget" role="button" tabindex="0" aria-label="Abrir la pestaña actual en modo incógnito"></div><header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 2c1 3 3 4 3 7 0 2-1.5 3-3 3s-3-1-3-3c0-3 2-4 3-7z"></path><path d="M12 12v10"></path><path d="M8 22c1-3 2-4 4-4s3 1 4 4"></path></svg>
+    Gladiyol
+  </div>
+  <nav class="links">
+    <a href="#coleccion">Colección</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#porque">Por qué elegirnos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn filled" href="https://wa.me/51988438319" target="_blank" rel="noopener">Escríbenos</a>
+  <button class="menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('nav.links').classList.toggle('open')"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Boutique de vestidos · Gamarra, Lima</span>
+      <h1>Vestidos que <em>florecen</em><br>contigo</h1>
+      <p class="lede">En Gladiyol confeccionamos y seleccionamos vestidos de fiesta, quinceañero y novia pensados para tu momento más especial — de talla S a XL, con envíos a todo el Perú y al exterior.</p>
+      <div class="hero-ctas">
+        <a class="btn filled" href="#coleccion">Ver colección</a>
+        <a class="btn" href="https://www.tiktok.com/@gladiyoloficial4" target="_blank" rel="noopener">Síguenos en TikTok</a>
+      </div>
+    </div>
+    <div class="hero-flower img-slot">
+      <!-- gladiolus spike illustration -->
+      <svg viewBox="0 0 220 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M110 400 C108 300 112 200 110 40" stroke="#5C1A34" stroke-width="2"></path>
+        <g stroke="#5C1A34" stroke-width="1.4" fill="#E9C2C0" fill-opacity="0.55">
+          <ellipse cx="110" cy="55" rx="26" ry="34" transform="rotate(-8 110 55)"></ellipse>
+          <ellipse cx="94" cy="95" rx="24" ry="32" transform="rotate(-30 94 95)"></ellipse>
+          <ellipse cx="128" cy="100" rx="24" ry="32" transform="rotate(24 128 100)"></ellipse>
+          <ellipse cx="88" cy="150" rx="22" ry="30" transform="rotate(-38 88 150)"></ellipse>
+          <ellipse cx="134" cy="155" rx="22" ry="30" transform="rotate(34 134 155)"></ellipse>
+          <ellipse cx="94" cy="205" rx="20" ry="27" transform="rotate(-32 94 205)"></ellipse>
+          <ellipse cx="128" cy="210" rx="20" ry="27" transform="rotate(30 128 210)"></ellipse>
+          <ellipse cx="100" cy="258" rx="18" ry="24" transform="rotate(-26 100 258)"></ellipse>
+          <ellipse cx="122" cy="262" rx="18" ry="24" transform="rotate(24 122 262)"></ellipse>
+        </g>
+        <g stroke="#C6A15B" stroke-width="1.2">
+          <path d="M110 40 C90 20 70 34 66 60" fill="none"></path>
+          <path d="M110 130 C60 120 40 150 38 190" fill="none"></path>
+          <path d="M110 250 C160 240 180 270 182 310" fill="none"></path>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Descubre más</span><span class="stem"></span></div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about reveal in" id="nosotros">
+  <div class="about-media img-slot">
+    <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 300 C99 220 101 140 100 20" stroke="#C6A15B" stroke-width="1.6"></path>
+      <g stroke="#E9C2C0" stroke-width="1.2" fill="none">
+        <ellipse cx="100" cy="35" rx="20" ry="27" transform="rotate(-6 100 35)"></ellipse>
+        <ellipse cx="86" cy="70" rx="18" ry="24" transform="rotate(-28 86 70)"></ellipse>
+        <ellipse cx="115" cy="74" rx="18" ry="24" transform="rotate(26 115 74)"></ellipse>
+        <ellipse cx="82" cy="120" rx="17" ry="22" transform="rotate(-34 82 120)"></ellipse>
+        <ellipse cx="119" cy="124" rx="17" ry="22" transform="rotate(32 119 124)"></ellipse>
+        <ellipse cx="88" cy="175" rx="16" ry="21" transform="rotate(-28 88 175)"></ellipse>
+        <ellipse cx="113" cy="178" rx="16" ry="21" transform="rotate(26 113 178)"></ellipse>
+      </g>
+    </svg>
+  </div>
+  <div>
+    <span class="eyebrow">Nuestra historia</span>
+    <h2>Del corazón de Gamarra<br>a cada gran ocasión</h2>
+    <p>Gladiyol nació entre los pasillos de Gamarra con una idea simple: que cada mujer encuentre el vestido exacto para el momento que está viviendo, sin importar la talla ni la ocasión.</p>
+    <p>Trabajamos cada pieza con atención al detalle — cortes, telas y acabados — para que cuando te lo pruebes, sepas que es el correcto.</p>
+    <div class="about-stats">
+      <div><div class="num">S–XL</div><div class="lbl">Tallas disponibles</div></div>
+      <div><div class="num">PE·CL·BO</div><div class="lbl">Envíos</div></div>
+      <div><div class="num">100%</div><div class="lbl">Atención personalizada</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLECCIÓN -->
+<section id="coleccion">
+  <div class="section-head reveal in">
+    <span class="eyebrow">Colección</span>
+    <h2>Un vestido para cada capítulo</h2>
+    <p>Explora nuestras líneas pensadas para fiestas, quince años, bodas y ocasiones formales.</p>
+  </div>
+  <div class="collection-grid reveal in">
+    <div class="col-card">
+      <div class="img-slot"><svg viewBox="0 0 60 84" fill="none" stroke-width="1.3"><path d="M30 4c-4 8-4 12 0 16 4-4 4-8 0-16z"></path><path d="M22 20c-8 6-12 40-10 60h36c2-20-2-54-10-60"></path><path d="M22 20l-2 10M38 20l2 10"></path></svg></div>
+      <h3>Fiesta</h3>
+      <p>Vestidos cortos y largos para eventos, cumpleaños y noches especiales.</p>
+    </div>
+    <div class="col-card">
+      <div class="img-slot"><svg viewBox="0 0 60 84" fill="none" stroke-width="1.3"><path d="M30 4c-4 8-4 12 0 16 4-4 4-8 0-16z"></path><path d="M18 20c-10 8-14 50-12 60h48c2-10-2-52-12-60"></path><path d="M22 44c8 4 8 4 16 0"></path></svg></div>
+      <h3>Quinceañero</h3>
+      <p>Diseños amplios y delicados para el día que se recuerda toda la vida.</p>
+    </div>
+    <div class="col-card">
+      <div class="img-slot"><svg viewBox="0 0 60 84" fill="none" stroke-width="1.3"><path d="M30 4c-4 8-4 12 0 16 4-4 4-8 0-16z"></path><path d="M20 20c-9 8-13 50-11 60h42c2-10-2-52-11-60"></path><path d="M30 20v40"></path></svg></div>
+      <h3>Novia</h3>
+      <p>Vestidos de blanco clásico y contemporáneo, a medida de tu historia.</p>
+    </div>
+    <div class="col-card">
+      <div class="img-slot"><svg viewBox="0 0 60 84" fill="none" stroke-width="1.3"><path d="M30 4c-4 8-4 12 0 16 4-4 4-8 0-16z"></path><path d="M23 20c-7 4-9 40-7 60h28c2-20 0-56-7-60"></path></svg></div>
+      <h3>Formal</h3>
+      <p>Piezas elegantes para eventos corporativos, graduaciones y galas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-head reveal in">
+    <span class="eyebrow">Catálogo</span>
+    <h2>Nuestros modelos disponibles</h2>
+    <p>Precios por mayor. Toca cualquier modelo para verlo en grande. Consulta stock y colores por WhatsApp.</p>
+  </div>
+  <div class="catalog-grid reveal in">
+    <div class="cat-card" data-name="Vestido Diana" data-price="S/. 75 x mayor"><img src="catalogo/01-diana.jpg" loading="lazy" alt="Vestido Diana"><div class="cat-cap"><h3>Diana</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Mary" data-price="S/. 75 x mayor"><img src="catalogo/02-mary.jpg" loading="lazy" alt="Vestido Mary"><div class="cat-cap"><h3>Mary</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Emely" data-price="S/. 75 x mayor"><img src="catalogo/03-emely.jpg" loading="lazy" alt="Vestido Emely"><div class="cat-cap"><h3>Emely</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Mónica" data-price="S/. 75 x mayor"><img src="catalogo/04-monica.jpg" loading="lazy" alt="Vestido Mónica"><div class="cat-cap"><h3>Mónica</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Catalina" data-price="S/. 78 x mayor"><img src="catalogo/05-catalina.jpg" loading="lazy" alt="Vestido Catalina"><div class="cat-cap"><h3>Catalina</h3><span>S/. 78 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Raquel" data-price="S/. 85 x mayor"><img src="catalogo/06-raquel.jpg" loading="lazy" alt="Vestido Raquel"><div class="cat-cap"><h3>Raquel</h3><span>S/. 85 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Esmeralda" data-price="S/. 75 x mayor"><img src="catalogo/07-esmeralda.jpg" loading="lazy" alt="Vestido Esmeralda"><div class="cat-cap"><h3>Esmeralda</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Vania" data-price="S/. 85 x mayor"><img src="catalogo/08-vania.jpg" loading="lazy" alt="Vestido Vania"><div class="cat-cap"><h3>Vania</h3><span>S/. 85 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Alicia" data-price="S/. 85 x mayor"><img src="catalogo/09-alicia.jpg" loading="lazy" alt="Vestido Alicia"><div class="cat-cap"><h3>Alicia</h3><span>S/. 85 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Yola" data-price="S/. 80 x mayor"><img src="catalogo/10-yola.jpg" loading="lazy" alt="Vestido Yola"><div class="cat-cap"><h3>Yola</h3><span>S/. 80 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Milagros" data-price="S/. 75 x mayor"><img src="catalogo/11-milagros.jpg" loading="lazy" alt="Vestido Milagros"><div class="cat-cap"><h3>Milagros</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Bruss" data-price="S/. 70 x mayor"><img src="catalogo/12-bruss.jpg" loading="lazy" alt="Vestido Bruss"><div class="cat-cap"><h3>Bruss</h3><span>S/. 70 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Angie" data-price="S/. 65 x mayor"><img src="catalogo/13-angie.jpg" loading="lazy" alt="Vestido Angie"><div class="cat-cap"><h3>Angie</h3><span>S/. 65 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Brunella" data-price="S/. 70 x mayor"><img src="catalogo/14-brunella.jpg" loading="lazy" alt="Vestido Brunella"><div class="cat-cap"><h3>Brunella</h3><span>S/. 70 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Katty" data-price="S/. 72 x mayor"><img src="catalogo/15-katty.jpg" loading="lazy" alt="Vestido Katty"><div class="cat-cap"><h3>Katty</h3><span>S/. 72 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Kelly" data-price="S/. 75 x mayor"><img src="catalogo/16-kelly.jpg" loading="lazy" alt="Vestido Kelly"><div class="cat-cap"><h3>Kelly</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Valentino" data-price="S/. 50 x mayor"><img src="catalogo/17-valentino.jpg" loading="lazy" alt="Vestido Valentino"><div class="cat-cap"><h3>Valentino</h3><span>S/. 50 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Zully" data-price="S/. 120 x mayor"><img src="catalogo/18-zully.jpg" loading="lazy" alt="Vestido Zully"><div class="cat-cap"><h3>Zully</h3><span>S/. 120 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Luana" data-price="S/. 130 x mayor"><img src="catalogo/19-luana.jpg" loading="lazy" alt="Vestido Luana"><div class="cat-cap"><h3>Luana</h3><span>S/. 130 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Sara" data-price="S/. 50 x mayor"><img src="catalogo/20-sara.jpg" loading="lazy" alt="Vestido Sara"><div class="cat-cap"><h3>Sara</h3><span>S/. 50 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Tania" data-price="S/. 83 x mayor"><img src="catalogo/21-tania.jpg" loading="lazy" alt="Vestido Tania"><div class="cat-cap"><h3>Tania</h3><span>S/. 83 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Rosa" data-price="S/. 88 x mayor"><img src="catalogo/22-rosa.jpg" loading="lazy" alt="Vestido Rosa"><div class="cat-cap"><h3>Rosa</h3><span>S/. 88 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Alejandra" data-price="S/. 75 x mayor"><img src="catalogo/23-alejandra.jpg" loading="lazy" alt="Vestido Alejandra"><div class="cat-cap"><h3>Alejandra</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Enterizo Gaby" data-price="S/. 55 x mayor"><img src="catalogo/24-enterizo-gaby.jpg" loading="lazy" alt="Enterizo Gaby"><div class="cat-cap"><h3>Enterizo Gaby</h3><span>S/. 55 x mayor</span></div></div>
+    <div class="cat-card" data-name="Enterizo Ana" data-price="S/. 55 x mayor"><img src="catalogo/25-enterizo-ana.jpg" loading="lazy" alt="Enterizo Ana"><div class="cat-cap"><h3>Enterizo Ana</h3><span>S/. 55 x mayor</span></div></div>
+    <div class="cat-card" data-name="Enterizo Daisy" data-price="S/. 55 x mayor"><img src="catalogo/26-enterizo-daisy.jpg" loading="lazy" alt="Enterizo Daisy"><div class="cat-cap"><h3>Enterizo Daisy</h3><span>S/. 55 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Erika" data-price="S/. 75 x mayor"><img src="catalogo/27-erika.jpg" loading="lazy" alt="Vestido Erika"><div class="cat-cap"><h3>Erika</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Paola" data-price="S/. 75 x mayor"><img src="catalogo/28-paola.jpg" loading="lazy" alt="Vestido Paola"><div class="cat-cap"><h3>Paola</h3><span>S/. 75 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Rocío" data-price="S/. 125 x mayor"><img src="catalogo/29-rocio.jpg" loading="lazy" alt="Vestido Rocío"><div class="cat-cap"><h3>Rocío</h3><span>S/. 125 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Estrella" data-price="S/. 60 x mayor"><img src="catalogo/30-estrella.jpg" loading="lazy" alt="Vestido Estrella"><div class="cat-cap"><h3>Estrella</h3><span>S/. 60 x mayor</span></div></div>
+    <div class="cat-card" data-name="Vestido Ariana" data-price="S/. 45 x mayor"><img src="catalogo/31-ariana.jpg" loading="lazy" alt="Vestido Ariana"><div class="cat-cap"><h3>Ariana</h3><span>S/. 45 x mayor</span></div></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="why" id="porque">
+  <div class="section-head reveal in">
+    <span class="eyebrow">Por qué elegirnos</span>
+    <h2>Cada detalle, pensado para ti</h2>
+  </div>
+  <div class="why-grid reveal in">
+    <div class="why-item">
+      <div class="mark">01</div>
+      <h3>Variedad de tallas</h3>
+      <p>Del S al XL, para que el vestido se adapte a ti — no al revés.</p>
+    </div>
+    <div class="why-item">
+      <div class="mark">02</div>
+      <h3>Envíos nacionales e internacionales</h3>
+      <p>Llegamos a todo el Perú, y también a Chile y Bolivia.</p>
+    </div>
+    <div class="why-item">
+      <div class="mark">03</div>
+      <h3>Atención por mayor y menor</h3>
+      <p>Ya sea una pieza o un pedido para tu negocio, te asesoramos.</p>
+    </div>
+    <div class="why-item">
+      <div class="mark">04</div>
+      <h3>Ubicación en Gamarra</h3>
+      <p>Visítanos en Galería Los Fabricantes y prueba antes de llevar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="social reveal in">
+    <div>
+      <span class="eyebrow">Comunidad</span>
+      <h2>Míranos antes de visitarnos</h2>
+      <p>En TikTok mostramos cada nueva llegada, cómo caen las telas y el detrás de cámaras de Gladiyol.</p>
+      <a class="btn" href="https://www.tiktok.com/@gladiyoloficial4" target="_blank" rel="noopener">Ver @gladiyoloficial4</a>
+    </div>
+    <div class="social-card">
+      <div class="handle">@gladiyoloficial4</div>
+      <div class="tag">TikTok oficial</div>
+      <p>Nuevos modelos, tips para elegir tu talla y promociones exclusivas para quienes nos siguen.</p>
+      <a class="btn" style="border-color:#FBF4EC; color:#FBF4EC;" href="https://www.tiktok.com/@gladiyoloficial4" target="_blank" rel="noopener">Seguir en TikTok</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <span class="eyebrow">Visítanos</span>
+      <h2>Conversemos sobre tu vestido</h2>
+      <p>Escríbenos por WhatsApp o pasa directamente por nuestra tienda en Gamarra.</p>
+
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+        <div><div class="lbl">Dirección</div><div class="val">Jr. Sebastián Barranca 1631, Galería "Los Fabricantes", Tda. 116, 1er piso — Gamarra, La Victoria, Lima</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.6 21 3 14.4 3 6a2 2 0 0 1 1-2z"></path></svg>
+        <div><div class="lbl">WhatsApp / Pedidos</div><div class="val">988 438 319</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 8h18"></path></svg>
+        <div><div class="lbl">Redes</div><div class="val">TikTok @gladiyoloficial4</div></div>
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <h3>¿Lista para encontrar tu vestido?</h3>
+      <p>Cuéntanos la ocasión, tu talla y lo que buscas — te ayudamos a elegir el modelo ideal.</p>
+      <a class="btn" href="https://wa.me/51988438319" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Gladiyol</div>
+  <div class="foot-links">
+    <a href="#coleccion">Colección</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="https://www.tiktok.com/@gladiyoloficial4" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://wa.me/51988438319" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="fine">© 2026 Gladiyol · Gamarra, Lima, Perú</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- Edición en vivo ----------
+  document.querySelectorAll('h1, h2, h3, p, .eyebrow, .val, .lbl, .handle, .tag').forEach(function(el){
+    el.setAttribute('contenteditable', 'true');
+  });
+
+  document.querySelectorAll('.img-slot').forEach(function(slot){
+    var overlay = document.createElement('div');
+    overlay.className = 'edit-overlay';
+    overlay.innerHTML = '<span>Cambiar<br>imagen</span>';
+    slot.appendChild(overlay);
+    overlay.addEventListener('click', function(){
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = function(e){
+        var file = e.target.files[0];
+        if(!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev){
+          var oldImg = slot.querySelector('img');
+          if(oldImg) oldImg.remove();
+          var oldSvg = slot.querySelector('svg');
+          if(oldSvg) oldSvg.remove();
+          var img = document.createElement('img');
+          img.src = ev.target.result;
+          slot.insertBefore(img, overlay);
+        };
+        reader.readAsDataURL(file);
+      };
+      input.click();
+    });
+  });
+
+  // ---------- Lightbox del catálogo ----------
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  document.querySelectorAll('.cat-card').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(e.target.closest('.edit-overlay')) return;
+      var img = card.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxCaption.textContent = card.dataset.name + ' — ' + card.dataset.price;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', function(){ lightbox.classList.remove('open'); });
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) lightbox.classList.remove('open'); });
+
+  var toolbar = document.createElement('div');
+  toolbar.className = 'edit-toolbar';
+  toolbar.innerHTML = '<p>✏️ Haz clic en cualquier texto para editarlo.<br>Pasa el mouse sobre una imagen para cambiarla.</p><button id="downloadBtn">Descargar cambios</button>';
+  document.body.appendChild(toolbar);
+
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    var clone = document.documentElement.cloneNode(true);
+    var tb = clone.querySelector('.edit-toolbar');
+    if(tb) tb.remove();
+    clone.querySelectorAll('[contenteditable]').forEach(function(el){ el.removeAttribute('contenteditable'); });
+    clone.querySelectorAll('.edit-overlay').forEach(function(el){ el.remove(); });
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], {type:'text/html'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'gladiyol.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+
+
+</body></html>
